@@ -2675,6 +2675,7 @@ h3 {
   height: 58px;
   border-radius: 50%;
   background: #ffc244;
+  border: 3px solid #00a082;
   box-shadow: 0 14px 30px rgba(255, 194, 68, 0.4);
 }
 
@@ -2684,14 +2685,16 @@ h3 {
 
 .floating-glovo-icon {
   display: inline-flex;
-  width: 34px;
-  height: 34px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
 }
 
-.floating-glovo-icon svg {
+.floating-glovo-icon img {
   width: 100%;
   height: 100%;
-  fill: #fff;
+  object-fit: contain;
 }
 
 @media (max-width: 1280px) {
