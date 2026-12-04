@@ -2409,11 +2409,12 @@ const boxSel = {
     // En sabores el desglose ya se muestra arriba, fijo, y en resumen el
     // precio final ya se muestra en el cuerpo — repetirlo acá abajo es
     // redundante. Solo hace falta avisar si todavía falta para el mínimo.
+    const hintText = remaining === 1
+      ? "Falta 1 sándwich para el descuento"
+      : `Faltan ${remaining} sándwiches para el descuento`;
     this.refs.counter.innerHTML = stepId === "sabores"
       ? remaining > 0
-        ? remaining === 1
-          ? "Falta 1 sándwich para el descuento"
-          : `Faltan ${remaining} sándwiches para el descuento`
+        ? `<span class="box-selector-hint">🏷️ ${hintText}</span>`
         : ""
       : stepId === "resumen"
         ? ""

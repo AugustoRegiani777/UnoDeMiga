@@ -6112,6 +6112,24 @@ body.has-vote-modal {
   text-stroke: 0.6px var(--text);
 }
 
+/* El aviso de "faltan X para el descuento" es una frase, no un precio —
+   necesita su propia tipografía, no la del número grande con contorno. */
+.box-selector-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--orange-dark);
+  background: rgba(200, 48, 16, 0.08);
+  padding: 7px 14px;
+  border-radius: 999px;
+  -webkit-text-stroke: 0;
+  text-stroke: 0;
+}
+
 .box-selector-actions {
   display: flex;
   gap: 8px;
@@ -6415,10 +6433,24 @@ body.has-box-modal { overflow: hidden; }
   .box-selector-dialog {
     width: 100%;
     max-height: 90dvh;
-    border-radius: 20px 20px 0 0;
+    border-radius: 26px 26px 0 0;
+  }
+  /* Manija de "bottom sheet" nativo, en vez de un borde recto arriba */
+  .box-selector-dialog::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(38, 23, 18, 0.16);
   }
   .box-selector-head {
-    padding: 16px 18px 14px;
+    padding: 22px 18px 14px;
+    border-bottom: none;
+    box-shadow: 0 1px 0 rgba(38, 23, 18, 0.08);
   }
   .box-selector-body {
     padding: 16px 16px;
@@ -6435,6 +6467,8 @@ body.has-box-modal { overflow: hidden; }
     flex-wrap: wrap;
     padding: 10px 16px 12px;
     gap: 8px;
+    border-top: none;
+    box-shadow: 0 -1px 0 rgba(38, 23, 18, 0.08);
   }
   .box-selector-counter {
     flex-basis: 100%;
