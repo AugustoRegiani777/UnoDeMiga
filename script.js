@@ -2384,8 +2384,13 @@ const boxSel = {
   },
 
   advance() {
-    const { step } = this.state;
-    if (step === 0 && this.totalAll() < this.state.box.total) return;
+    const { step, box } = this.state;
+    // Los boxes fijos (Office) necesitan llegar justo a su cantidad exacta.
+    // Las promos extendibles (Docena/Media docena) no tienen un mínimo real:
+    // el carrito ya calcula bien la combinación de paquetes + sueltos para
+    // cualquier cantidad, así que alcanza con haber elegido al menos 1.
+    const minRequired = box.extendable ? 1 : box.total;
+    if (step === 0 && this.totalAll() < minRequired) return;
     if (step === BSX_STEPS.length - 1) { this.sendToWhatsApp(); return; }
     this.goTo(step + 1);
   },
