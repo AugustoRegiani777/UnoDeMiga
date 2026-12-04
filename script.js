@@ -2253,7 +2253,8 @@ const BOX_DELACASA_FLAVORS = [
 // elegir los sabores. No tienen descuento por cantidad.
 const BOX_EXTRAS = [
   { id: "chipa",      name: "Chipá",            precio: 1   },
-  { id: "chocotorta", name: "Chocotorta",       precio: 4.5 },
+  { id: "chocotorta", name: "Chocotorta",       precio: 4   },
+  { id: "torta-oreo", name: "Torta Oreo",       precio: 4   },
   { id: "alfajor",    name: "Alfajor Havanna",  precio: 3   },
   { id: "bebida",     name: "Bebida",           precio: 2   },
 ];
