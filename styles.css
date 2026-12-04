@@ -695,8 +695,13 @@ h3 {
     border-color 0.2s ease;
 }
 
-.button:hover {
-  transform: translateY(-2px);
+/* El :hover de mouse queda "pegado" en touch (se activa al tocar y no hay
+   mouse-leave que lo saque) — limitarlo a dispositivos con puntero real
+   evita que el botón se vea apretado/apagado después de haber soltado. */
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .button.primary {
@@ -704,8 +709,10 @@ h3 {
   color: var(--cream);
 }
 
-.button.primary:hover {
-  background: var(--orange-dark);
+@media (hover: hover) and (pointer: fine) {
+  .button.primary:hover {
+    background: var(--orange-dark);
+  }
 }
 
 .button.secondary {
@@ -6091,7 +6098,9 @@ body.has-vote-modal {
   flex-shrink: 0;
 }
 
-.box-selector-close:hover { background: rgba(38, 23, 18, 0.05); }
+@media (hover: hover) and (pointer: fine) {
+  .box-selector-close:hover { background: rgba(38, 23, 18, 0.05); }
+}
 
 .box-selector-body {
   flex: 1 1 auto;
@@ -6153,9 +6162,11 @@ body.has-vote-modal {
   color: var(--orange-dark);
 }
 
-.box-selector-actions .button.secondary:hover {
-  background: rgba(200, 48, 16, 0.06);
-  border-color: rgba(200, 48, 16, 0.5);
+@media (hover: hover) and (pointer: fine) {
+  .box-selector-actions .button.secondary:hover {
+    background: rgba(200, 48, 16, 0.06);
+    border-color: rgba(200, 48, 16, 0.5);
+  }
 }
 
 body.has-box-modal { overflow: hidden; }
@@ -6319,10 +6330,12 @@ body.has-box-modal { overflow: hidden; }
   -webkit-tap-highlight-color: transparent;
 }
 
-.bsx-counter-btn:hover:not(:disabled) {
-  background: var(--orange);
-  color: #fff;
-  border-color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+  .bsx-counter-btn:hover:not(:disabled) {
+    background: var(--orange);
+    color: #fff;
+    border-color: var(--orange);
+  }
 }
 
 .bsx-counter-btn:disabled { opacity: 0.28; cursor: default; }

@@ -2301,18 +2301,25 @@ const boxSel = {
     });
     this.refs.backdrop.addEventListener("click", () => this.close());
     this.refs.close.addEventListener("click",    () => this.close());
-    this.refs.prev.addEventListener("click",     () => this.goTo(this.state.step - 1));
+    this.refs.prev.addEventListener("click", () => {
+      if (this.state.step === 0 && this.state.cameFromPromo) {
+        this.close();
+        window.promoModal?.open();
+        return;
+      }
+      this.goTo(this.state.step - 1);
+    });
     this.refs.next.addEventListener("click",     () => this.advance());
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !this.refs.modal.hidden) this.close();
     });
   },
 
-  open(boxOrId) {
+  open(boxOrId, { fromPromo = false } = {}) {
     const config = typeof boxOrId === "string" ? BOX_CONFIGS[boxOrId] : boxOrId;
     if (!config) return;
     const preset = bsxBuildPreset(config);
-    this.state = { box: config, step: 0, regular: preset.regular, delaCasa: preset.delaCasa, extras: preset.extras, mitades: false, dia: "" };
+    this.state = { box: config, step: 0, regular: preset.regular, delaCasa: preset.delaCasa, extras: preset.extras, mitades: false, dia: "", cameFromPromo: fromPromo };
     this.refs.title.textContent = config.extendable ? "" : config.name;
     this.refs.modal.hidden = false;
     document.body.classList.add("has-box-modal");
@@ -2424,7 +2431,7 @@ const boxSel = {
       : stepId === "resumen"
         ? ""
         : priceHtml;
-    this.refs.prev.hidden = step === 0;
+    this.refs.prev.hidden = step === 0 && !this.state.cameFromPromo;
     this.refs.next.textContent = step === BSX_STEPS.length - 1 ? "Confirmar por WhatsApp" : "Siguiente";
 
     if (stepId === "sabores")       this.renderSabores();
@@ -2829,6 +2836,9 @@ document.addEventListener("DOMContentLoaded", () => { medialunaSel.init(); });
     document.body.classList.remove("has-promo-modal");
   }
 
+  // Expuesto para que boxSel pueda volver acá desde "Anterior" en su primer paso.
+  window.promoModal = { open, close };
+
   openBtn.addEventListener("click", open);
   closeBtn?.addEventListener("click", close);
   backdrop?.addEventListener("click", close);
@@ -2837,8 +2847,8 @@ document.addEventListener("DOMContentLoaded", () => { medialunaSel.init(); });
     btn.addEventListener("click", () => {
       close();
       const promo = btn.dataset.promo;
-      if (promo === "daily") boxSel.open({ ...BOX_CONFIGS.daily, name: "Media docena", extendable: true });
-      else if (promo === "meeting") boxSel.open({ ...BOX_CONFIGS.meeting, name: "Docena", extendable: true });
+      if (promo === "daily") boxSel.open({ ...BOX_CONFIGS.daily, name: "Media docena", extendable: true }, { fromPromo: true });
+      else if (promo === "meeting") boxSel.open({ ...BOX_CONFIGS.meeting, name: "Docena", extendable: true }, { fromPromo: true });
       else if (promo === "medialunas") medialunaSel.open();
     });
   });
