@@ -2811,7 +2811,6 @@ document.addEventListener("DOMContentLoaded", () => { medialunaSel.init(); });
   const openBtn = document.getElementById("hero-promo-open");
   const closeBtn = document.getElementById("promo-modal-close");
   const backdrop = document.getElementById("promo-modal-backdrop");
-  const menuLink = document.getElementById("promo-modal-menu-link");
   const items = document.querySelectorAll(".promo-modal-item");
   if (!modal || !openBtn) return;
 
@@ -2828,7 +2827,6 @@ document.addEventListener("DOMContentLoaded", () => { medialunaSel.init(); });
   openBtn.addEventListener("click", open);
   closeBtn?.addEventListener("click", close);
   backdrop?.addEventListener("click", close);
-  menuLink?.addEventListener("click", close);
 
   items.forEach((btn) => {
     btn.addEventListener("click", () => {
