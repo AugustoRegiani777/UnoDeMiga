@@ -2478,18 +2478,28 @@ h3 {
   .cookie-banner--rtl .cookie-text { margin-left: 148px; margin-right: 20px; }
 }
 
-/* Móvil grande (≤767px) */
+/* Móvil grande (≤767px) — mitades desiguales: ícono cuadrado chico de un
+   lado, texto+precio del otro (más ancho), espejado en los banners --rtl.
+   Layout fijo (sin la animación de deslizamiento de desktop). */
 @media (max-width: 767px) {
-  .cookie-inner { min-height: 120px; }
-  .cookie-wheel {
-    width: 90px;
-    height: 90px;
-    left: 0;
-    font-size: 3rem;
+  .cookie-inner {
+    min-height: 0;
+    gap: 14px;
+    padding: 16px 0;
   }
-  .cookie-wheel.cookie-wheel--coin { height: 88px; }
-  .cookie-wheel.cookie-wheel--emoji { font-size: 2.2rem; }
-  .cookie-text { margin-left: 16px; margin-right: 110px; }
+  .cookie-wheel {
+    position: static;
+    width: auto;
+    height: auto;
+    flex: 0 0 34%;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    font-size: 3.4rem;
+  }
+  .cookie-wheel.cookie-wheel--coin { width: 100%; height: 100%; }
+  .cookie-wheel.cookie-wheel--coin img { width: 100%; height: 100%; object-fit: cover; }
+  .cookie-wheel.cookie-wheel--emoji { font-size: 3.4rem; }
+  .cookie-text { opacity: 1; margin: 0; flex: 1 1 auto; }
   .cookie-text h3 { font-size: 0.85rem; }
   .cookie-text p  { font-size: 0.72rem; margin-bottom: 6px; }
   .cookie-price-tag { font-size: 0.92rem; padding: 4px 14px; }
@@ -2497,28 +2507,22 @@ h3 {
   .cookie-text-full { display: none; }
   .cookie-text-mobile { display: block; }
 
-  .cookie-banner--rtl .cookie-wheel { left: auto; right: 0; }
-  .cookie-banner--rtl .cookie-text { margin-left: 110px; margin-right: 16px; }
+  .cookie-banner--rtl .cookie-inner { flex-direction: row-reverse; }
+  .cookie-banner--rtl .cookie-text { margin: 0; text-align: right; }
 }
 
 /* Móvil chico (≤480px) — sin descripción */
 @media (max-width: 480px) {
-  .cookie-inner { min-height: 90px; }
+  .cookie-inner { gap: 12px; padding: 14px 0; }
   .cookie-wheel {
-    width: 72px;
-    height: 72px;
-    left: 0;
-    font-size: 2.4rem;
+    flex-basis: 34%;
+    border-radius: 16px;
+    font-size: 2.6rem;
   }
-  .cookie-wheel.cookie-wheel--coin { height: 68px; }
-  .cookie-wheel.cookie-wheel--emoji { font-size: 1.75rem; }
-  .cookie-text { margin-left: 14px; margin-right: 92px; }
+  .cookie-wheel.cookie-wheel--emoji { font-size: 2.6rem; }
   .cookie-text h3 { font-size: 0.8rem; }
   .cookie-text p  { font-size: 0.7rem; }
   .cookie-price-tag { font-size: 0.88rem; padding: 3px 12px; }
-
-  .cookie-banner--rtl .cookie-wheel { left: auto; right: 0; }
-  .cookie-banner--rtl .cookie-text { margin-left: 92px; margin-right: 14px; }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────── */

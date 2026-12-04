@@ -2900,6 +2900,13 @@ document.addEventListener("DOMContentLoaded", () => { medialunaSel.init(); });
 
   if (!items.length || typeof gsap === "undefined") return;
 
+  // En mobile el layout es fijo (ícono cuadrado + texto en dos mitades
+  // desiguales, sin animación de scroll) — el deslizamiento solo tiene
+  // sentido en desktop, donde hay ancho de sobra para recorrer.
+  function isMobileLayout() {
+    return window.innerWidth <= 767;
+  }
+
   function syncItem(item, animate) {
     if (!item.tl) return;
     const rect = item.banner.getBoundingClientRect();
@@ -2921,8 +2928,15 @@ document.addEventListener("DOMContentLoaded", () => { medialunaSel.init(); });
   }
 
   function setup(item) {
-    if (item.tl) item.tl.kill();
+    if (item.tl) { item.tl.kill(); item.tl = null; }
     gsap.set([item.wheel, item.text], { clearProps: "all" });
+
+    if (isMobileLayout()) {
+      // Layout fijo en CSS (sin transform ni opacity animados) — nada que preparar acá.
+      item.shown = true;
+      return;
+    }
+
     gsap.set(item.wheel, { yPercent: -50 });
 
     const dir      = item.rtl ? -1 : 1;
